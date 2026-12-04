@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vektra Motors | Demo de página para automóviles</title>
+<meta name="description" content="Ejemplo de página web para un concesionario o marca de autos. Demo por @lucasc.web">
+<style>
+:root{--bg:#07080c;--panel:#12141b;--line:#ffffff14;--tx:#f3f5fa;--mu:#9aa1b3;--lime:#c6ff3d;--cy:#38e1ff;--r:26px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;overflow-x:hidden}
+.demo{background:var(--lime);color:#07080c;text-align:center;font-size:13px;font-weight:700;padding:8px 12px;letter-spacing:.02em}
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:900;font-size:22px;letter-spacing:.18em;display:flex;align-items:center;gap:10px}
+.logo i{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:22px solid var(--lime);display:block}
+nav ul{display:flex;gap:34px;list-style:none;color:var(--mu);font-size:14px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-radius:14px;padding:14px 26px;background:var(--lime);color:#07080c;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px #c6ff3d55}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid #ffffff3a}
+.hero{position:relative;border-radius:40px;overflow:hidden;margin-top:8px;min-height:620px;background:radial-gradient(700px 420px at 75% 70%,#38e1ff33,transparent 70%),radial-gradient(500px 300px at 10% 0%,#c6ff3d22,transparent 70%),linear-gradient(180deg,#10131c,#07080c);border:1px solid var(--line)}
+.hero .big{position:absolute;left:34px;top:26px;font-size:clamp(90px,17vw,240px);font-weight:900;letter-spacing:-.05em;color:#ffffff08;line-height:1;white-space:nowrap}
+.hc{position:relative;z-index:2;padding:70px 56px;max-width:560px}
+.chip{display:inline-block;border:1px solid #c6ff3d66;color:var(--lime);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(44px,6vw,84px);line-height:.98;letter-spacing:-.04em;margin:22px 0;font-weight:900;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--lime)}
+.hc p{color:var(--mu);font-size:18px}
+.cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.car{position:absolute;right:-30px;bottom:30px;width:62%;max-width:760px;filter:drop-shadow(0 40px 50px #000);animation:roll 7s ease-in-out infinite}
+@keyframes roll{50%{transform:translateX(-18px)}}
+.spec{position:absolute;z-index:3;background:#0c0e14cc;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-size:13px;color:var(--mu)}
+.spec b{display:block;color:var(--tx);font-size:22px;letter-spacing:-.02em}
+.sp1{right:36px;top:36px}.sp2{right:230px;top:120px}
+section{padding:100px 0 0}
+.eyebrow{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:12px 0 14px;text-transform:uppercase;font-weight:900}
+.sub{color:var(--mu);font-size:18px;max-width:560px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.m{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.35s;position:relative;overflow:hidden}
+.m:hover{transform:translateY(-8px);border-color:#c6ff3d66;box-shadow:0 24px 60px #c6ff3d1a}
+.m .k{color:var(--mu);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.m h3{font-size:30px;letter-spacing:-.02em;margin:6px 0 14px}
+.m svg{width:100%;height:110px;margin:6px 0 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--mu)}
+.dots{display:flex;gap:8px;margin-top:16px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #ffffff44}
+.conf{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:40px}
+.pn{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.pn h3{font-size:22px;margin-bottom:18px}
+.colors{display:flex;gap:14px;margin-bottom:24px}
+.colors button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;outline:2px solid #ffffff22}
+.colors button.on{outline-color:var(--lime)}
+.bar{margin:14px 0}.bar div{display:flex;justify-content:space-between;font-size:14px;color:var(--mu);margin-bottom:6px}
+.bar b{color:var(--tx)}
+.bar span{display:block;height:8px;border-radius:9px;background:#ffffff12;overflow:hidden}
+.bar span i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--cy),var(--lime))}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.f{border:1px solid var(--line);border-radius:20px;padding:18px;background:#0d0f15}
+.f b{display:block;margin:6px 0 2px}.f small{color:var(--mu)}
+.f u{text-decoration:none;font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.st{border-left:2px solid var(--lime);padding:6px 0 6px 18px}.st b{font-size:13px;color:var(--lime);letter-spacing:.14em}
+.st h3{margin:4px 0}.st p{color:var(--mu);font-size:15px}
+.band{margin-top:100px;border-radius:40px;padding:70px 50px;text-align:center;background:radial-gradient(500px 260px at 50% 0%,#c6ff3d33,transparent),linear-gradient(180deg,#12141b,#0a0b10);border:1px solid var(--line)}
+.band h2{max-width:760px;margin:10px auto 12px}.band p{color:var(--mu);max-width:520px;margin:0 auto 26px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mu);font-size:14px;padding:50px 0}
+footer b{color:var(--tx)}
+@media(max-width:900px){nav ul{display:none}.models,.conf,.steps{grid-template-columns:1fr}.hc{padding:46px 26px}.car{width:110%;right:-40px;bottom:-10px;opacity:.9}.hero{min-height:760px}.spec{display:none}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}.band{padding:44px 22px}}
+</style>
+</head>
+<body>
+<div class="demo">EJEMPLO / DEMO · Página de muestra para concesionarios y marcas de autos · Marca ficticia · Diseño por @lucasc.web</div>
+<div class="wrap">
+<nav>
+ <div class="logo"><i></i>VEKTRA</div>
+ <ul><li>Modelos</li><li>Eléctricos</li><li>Configurador</li><li>Taller</li></ul>
+ <button class="btn">Agendar prueba</button>
+</nav>
+
+<header class="hero">
+ <div class="big">VEKTRA</div>
+ <div class="hc">
+  <span class="chip">Serie X · Nueva generación</span>
+  <h1>Potencia que <em>se siente.</em></h1>
+  <p>Diseño afilado, tecnología limpia y una web que te deja ver cada detalle antes de entrar al concesionario.</p>
+  <div class="cta"><button class="btn">Configura el tuyo</button><button class="btn ghost">Ver modelos</button></div>
+ </div>
+ <div class="spec sp1"><small>Autonomía</small><b>620 km</b></div>
+ <div class="spec sp2"><small>0 a 100 km/h</small><b>3.9 s</b></div>
+ <svg class="car" viewBox="0 0 800 260" aria-hidden="true">
+  <defs><linearGradient id="b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b3140"/><stop offset=".55" stop-color="#171a23"/><stop offset="1" stop-color="#0b0c11"/></linearGradient>
+  <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#38e1ff55"/><stop offset="1" stop-color="#1a2230"/></linearGradient></defs>
+  <ellipse cx="400" cy="232" rx="340" ry="14" fill="#000" opacity=".7"/>
+  <path d="M40 190 C40 160 70 150 110 144 L210 96 C250 78 330 68 420 70 C500 72 560 90 610 124 L720 140 C760 146 770 166 770 190 Z" fill="url(#b)" stroke="#ffffff22"/>
+  <path d="M225 104 C260 88 330 80 410 82 C480 84 530 98 570 124 L238 124Z" fill="url(#gl)"/>
+  <path d="M60 162 L760 162" stroke="#c6ff3d" stroke-width="3" opacity=".9"/>
+  <rect x="738" y="148" width="30" height="8" rx="4" fill="#c6ff3d"/><rect x="42" y="150" width="26" height="8" rx="4" fill="#ff4d5e"/>
+  <g><circle cx="190" cy="196" r="46" fill="#0a0b0f" stroke="#ffffff33" stroke-width="3"/><circle cx="190" cy="196" r="26" fill="#1c2029" stroke="#c6ff3d" stroke-width="3"/>
+  <circle cx="625" cy="196" r="46" fill="#0a0b0f" stroke="#ffffff33" stroke-width="3"/><circle cx="625" cy="196" r="26" fill="#1c2029" stroke="#c6ff3d" stroke-width="3"/></g>
+ </svg>
+</header>
+
+<section>
+ <span class="eyebrow">Modelos</span>
+ <h2>Elige tu estilo</h2>
+ <p class="sub">Fichas limpias con lo que importa: tipo, motor y colores disponibles.</p>
+ <div class="models">
+  <div class="m"><span class="k">Sedán deportivo</span><h3>X1 Aero</h3>
+   <svg viewBox="0 0 300 110"><path d="M10 80 C10 66 26 62 44 60 L90 40 C120 30 180 28 210 40 L270 58 C288 62 292 72 292 80Z" fill="#232836" stroke="#c6ff3d55"/><circle cx="76" cy="82" r="16" fill="#0a0b0f" stroke="#fff3"/><circle cx="230" cy="82" r="16" fill="#0a0b0f" stroke="#fff3"/></svg>
+   <div class="row"><span>Eléctrico</span><span>5 plazas</span><span>Tracción total</span></div>
+   <div class="dots"><i style="background:#c6ff3d"></i><i style="background:#38e1ff"></i><i style="background:#e8eaf0"></i></div></div>
+  <div class="m"><span class="k">SUV premium</span><h3>X3 Terra</h3>
+   <svg viewBox="0 0 300 110"><path d="M12 82 C12 62 24 58 40 56 L80 30 C110 22 190 22 222 32 L266 56 C288 60 290 70 290 82Z" fill="#232836" stroke="#38e1ff66"/><circle cx="78" cy="84" r="17" fill="#0a0b0f" stroke="#fff3"/><circle cx="228" cy="84" r="17" fill="#0a0b0f" stroke="#fff3"/></svg>
+   <div class="row"><span>Híbrido</span><span>7 plazas</span><span>Modo todoterreno</span></div>
+   <div class="dots"><i style="background:#ff7a3d"></i><i style="background:#2b3140"></i><i style="background:#e8eaf0"></i></div></div>
+  <div class="m"><span class="k">Coupé</span><h3>X7 Apex</h3>
+   <svg viewBox="0 0 300 110"><path d="M8 82 C8 70 28 66 50 64 L110 44 C150 36 200 40 226 50 L282 66 C296 70 296 78 296 82Z" fill="#232836" stroke="#c6ff3d55"/><circle cx="76" cy="84" r="16" fill="#0a0b0f" stroke="#fff3"/><circle cx="232" cy="84" r="16" fill="#0a0b0f" stroke="#fff3"/></svg>
+   <div class="row"><span>Alto rendimiento</span><span>2 plazas</span><span>Edición limitada</span></div>
+   <div class="dots"><i style="background:#c6ff3d"></i><i style="background:#ff4d5e"></i><i style="background:#0f1117"></i></div></div>
+ </div>
+</section>
+
+<section>
+ <span class="eyebrow">Configurador</span>
+ <h2>Arma el auto a tu gusto</h2>
+ <div class="conf">
+  <div class="pn"><h3>Color y rendimiento</h3>
+   <div class="colors"><button class="on" style="background:#c6ff3d"></button><button style="background:#38e1ff"></button><button style="background:#ff4d5e"></button><button style="background:#e8eaf0"></button><button style="background:#2b3140"></button></div>
+   <div class="bar"><div><span>Potencia</span><b>480 hp</b></div><span><i style="width:86%"></i></span></div>
+   <div class="bar"><div><span>Autonomía</span><b>620 km</b></div><span><i style="width:78%"></i></span></div>
+   <div class="bar"><div><span>Carga rápida</span><b>20 min</b></div><span><i style="width:92%"></i></span></div>
+   <br><button class="btn">Guardar mi configuración</button></div>
+  <div class="feat">
+   <div class="f"><u>🛡</u><b>Asistencia al conductor</b><small>Frenado y carril inteligentes</small></div>
+   <div class="f"><u>🔋</u><b>Carga rápida</b><small>Del 10 al 80 % en minutos</small></div>
+   <div class="f"><u>📱</u><b>App conectada</b><small>Abre y controla desde el celular</small></div>
+   <div class="f"><u>🔧</u><b>Taller y garantía</b><small>Agenda tu servicio en línea</small></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <span class="eyebrow">Proceso</span>
+ <h2>De la web a la carretera</h2>
+ <div class="steps">
+  <div class="st"><b>01</b><h3>Explora</h3><p>Mira modelos y detalles.</p></div>
+  <div class="st"><b>02</b><h3>Configura</h3><p>Color, versión y extras.</p></div>
+  <div class="st"><b>03</b><h3>Agenda</h3><p>Prueba de manejo en línea.</p></div>
+  <div class="st"><b>04</b><h3>Maneja</h3><p>Entrega y seguimiento.</p></div>
+ </div>
+ <div class="band"><span class="eyebrow">Ejemplo de @lucasc.web</span>
+  <h2>¿Tienes un concesionario o taller?</h2>
+  <p>Esto es una demo. Puedo crear una página así para tu negocio de autos: moderna, rápida y lista para recibir clientes.</p>
+  <button class="btn">Escríbeme en Instagram @lucasc.web</button></div>
+</section>
+<footer><span><b>VEKTRA Motors</b> · Marca ficticia, solo para demostración</span><span>Página de ejemplo creada por <b>@lucasc.web</b> · Lucas C | Páginas Web</span></footer>
+</div>
+<script>
+document.querySelectorAll('.colors button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.colors button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
+</script>
+</body>
+</html>
