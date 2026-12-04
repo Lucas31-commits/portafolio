@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucas C | Páginas Web · Portafolio</title>
+<meta name="description" content="Portafolio de páginas web para negocios y emprendedores. Muestras de ejemplo. @lucasc.web">
+<meta property="og:title" content="Lucas C | Páginas Web · Portafolio">
+<style>
+:root{--ink:#eaf2ff;--soft:#9fb2cc;--gold:#ffcf7a;--blue:#4fb6ff;--violet:#9a7bff;--glass:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));--edge:rgba(190,225,255,.35)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;background:#05070d;color:var(--ink);overflow-x:hidden;line-height:1.5}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#1b2230 0,#0b0f18 55%,#030409 100%),radial-gradient(900px 600px at 80% 10%,rgba(79,182,255,.22),transparent 60%),radial-gradient(800px 700px at 10% 90%,rgba(154,123,255,.2),transparent 60%),radial-gradient(500px 300px at 50% 40%,rgba(255,207,122,.08),transparent 70%),#05070d}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.flare{position:fixed;width:2px;height:2px;z-index:-1;pointer-events:none;box-shadow:0 0 90px 40px rgba(255,207,122,.18),0 0 220px 90px rgba(79,182,255,.12);left:72%;top:30%;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--edge);border-radius:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -20px 40px -30px rgba(79,182,255,.35)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);background-size:250% 100%;background-position:120% 0;transition:background-position .9s;pointer-events:none}
+.glass:hover::after{background-position:-20% 0}
+nav{position:sticky;top:12px;z-index:20;margin:12px auto 0;max-width:980px;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+nav b{padding:0 12px;white-space:nowrap;color:var(--gold)}
+nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.92rem;white-space:nowrap;transition:.25s}
+nav a:hover{background:rgba(255,255,255,.14)}
+section{max-width:1040px;margin:0 auto;padding:64px 18px 8px}
+.pill{display:inline-block;padding:7px 16px;border-radius:999px;font-weight:800;font-size:.85rem;background:rgba(255,255,255,.08);border:1px solid var(--edge);color:var(--gold)}
+h1{font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.05;margin:18px 0 14px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:520px;margin-bottom:26px;color:var(--soft);font-size:1.08rem}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;color:#06101c;background:linear-gradient(135deg,var(--gold),#7fd0ff);box-shadow:0 0 40px -6px rgba(127,208,255,.6);transition:.25s;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.alt{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid var(--edge);margin-left:8px}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);margin-bottom:6px}
+.sub{color:var(--soft);margin-bottom:22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{padding:10px;transition:transform .3s,box-shadow .3s;cursor:pointer;transform-style:preserve-3d;overflow:hidden}
+.card:hover{box-shadow:0 0 50px -10px rgba(79,182,255,.45),0 30px 80px -30px #000}
+.card img{width:100%;display:block;border-radius:14px;aspect-ratio:16/12;object-fit:cover;object-position:top}
+.card h3{margin:12px 6px 2px;font-size:1.05rem}
+.card p{margin:0 6px 6px;color:var(--soft);font-size:.88rem}
+.tag{position:absolute;top:20px;left:20px;background:rgba(5,7,13,.7);border:1px solid var(--edge);padding:3px 12px;border-radius:999px;font-size:.75rem;font-weight:800;color:var(--gold);z-index:2}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.06);cursor:pointer;font-weight:700;font-family:inherit;font-size:.88rem;color:var(--ink);transition:.2s}
+.chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.chip.on{background:linear-gradient(135deg,var(--gold),#7fd0ff);color:#06101c;border-color:transparent;box-shadow:0 0 24px -4px rgba(127,208,255,.6)}
+.viewer{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:24px;padding:22px;align-items:center}
+.viewer .shot{border-radius:20px;overflow:hidden;box-shadow:0 0 60px -12px rgba(79,182,255,.5);cursor:zoom-in;border:1px solid var(--edge)}
+.viewer img{width:100%;display:block;transition:opacity .35s}
+.viewer h3{font-size:1.6rem}
+.dtabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.meta{color:var(--soft)}
+.empty{padding:26px;text-align:center}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.slot{padding:30px 18px;text-align:center;color:var(--soft);border:1.5px dashed var(--edge);border-radius:20px;background:rgba(255,255,255,.03)}
+.slot i{font-style:normal;font-size:1.8rem;display:block;color:var(--gold)}
+.cta{text-align:center;padding:40px 22px;margin-top:8px}
+footer{text-align:center;color:var(--soft);padding:36px 18px 60px;font-size:.9rem}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+#lb{position:fixed;inset:0;background:rgba(5,7,13,.85);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:92vh;border-radius:16px;box-shadow:0 0 90px -10px rgba(79,182,255,.5)}
+@media(max-width:820px){.viewer{grid-template-columns:1fr}.viewer .shot{max-width:300px;margin:0 auto}.btn.alt{margin:10px 0 0}section{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.hero{position:relative;max-width:1100px;padding:90px 18px 0;min-height:760px}
+.scene{position:relative;height:520px;perspective:1300px;perspective-origin:50% 40%}
+.deck{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .12s ease-out}
+.pane{position:absolute;border-radius:20px;border:1px solid rgba(200,230,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 60px rgba(120,190,255,.12),0 40px 90px -30px #000;overflow:hidden}
+.p3{width:64%;height:62%;left:34%;top:12%;transform:translateZ(-130px) rotateY(-8deg)}
+.p2{width:46%;height:82%;left:27%;top:2%;transform:translateZ(0)}
+.p1{width:58%;height:58%;left:8%;top:22%;transform:translateZ(110px) rotateY(6deg)}
+.pbar{height:26px;display:flex;gap:6px;align-items:center;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);font-size:.7rem;color:#bcd}
+.pbar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}.pbar span{margin-left:8px;opacity:.8}
+.side{position:absolute;left:10px;top:40px;display:grid;gap:10px}.side u{display:block;width:60px;height:8px;border-radius:6px;background:rgba(255,255,255,.2)}
+.wave{position:absolute;left:100px;right:14px;top:50px;height:70px}.wave svg{width:100%;height:100%}
+.bars{position:absolute;left:100px;right:14px;bottom:14px;height:90px;display:flex;align-items:flex-end;gap:7px}.bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,rgba(127,208,255,.8),rgba(127,208,255,.1))}
+.bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:55%}.bars i:nth-child(3){height:42%}.bars i:nth-child(4){height:75%}.bars i:nth-child(5){height:60%}.bars i:nth-child(6){height:90%}.bars i:nth-child(7){height:68%}.bars i:nth-child(8){height:80%}
+.search{position:absolute;left:25%;right:25%;top:6px;height:16px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.ui{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;height:calc(100% - 26px)}
+.tile{border-radius:14px;padding:10px;position:relative;overflow:hidden;font-size:.7rem;color:#e8f4ff}
+.tile b{display:block;font-size:1.6rem;line-height:1.1}.tile small{opacity:.85}.tile em{font-style:normal;font-size:.6rem;opacity:.8}
+.teal{background:linear-gradient(135deg,#2fd6d0,#2a8fc9);box-shadow:0 0 30px -6px #2fd6d0}
+.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.violet{background:linear-gradient(135deg,#8a63ff,#5a3fc8);grid-row:span 2}
+.violet svg{width:100%;height:60%;margin-top:8px}
+.code{grid-column:1;background:rgba(5,10,20,.45);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center}.code code{font:600 .62rem ui-monospace,monospace;color:#7fd0ff}
+.track{height:5px;border-radius:9px;background:rgba(255,255,255,.35);margin-top:8px}.track s{display:block;width:62%;height:100%;border-radius:9px;background:#fff}
+.mini{display:flex;gap:4px;align-items:flex-end;height:26px;margin-top:6px}.mini i{flex:1;background:rgba(255,255,255,.5);border-radius:3px}.mini i:nth-child(1){height:40%}.mini i:nth-child(2){height:80%}.mini i:nth-child(3){height:55%}.mini i:nth-child(4){height:100%}.mini i:nth-child(5){height:65%}
+.pb{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;padding:5px 14px;background:rgba(255,255,255,.9);color:#4b2fb8;font-weight:800;font-size:.7rem}
+.dock{position:absolute;left:24%;bottom:6%;width:34%;height:34px;border-radius:99px;display:flex;justify-content:space-around;align-items:center;transform:translateZ(150px);background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px);box-shadow:0 0 30px -4px rgba(127,208,255,.5)}
+.dock i{width:16px;height:16px;border-radius:5px;background:rgba(255,255,255,.55)}.dock i.on{background:#2fd6d0;box-shadow:0 0 14px #2fd6d0}
+.slab{position:absolute;width:150px;height:22px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.slab b{position:absolute;inset:0;border:1px solid rgba(190,225,255,.7);background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(79,182,255,.2) 40%,rgba(154,123,255,.25) 60%,rgba(255,207,122,.22))}
+.slab b:nth-child(1){transform:translateZ(60px);height:22px;width:150px}
+.slab b:nth-child(2){transform:rotateY(180deg) translateZ(60px)}
+.slab b:nth-child(3){width:120px;left:15px;transform:rotateY(90deg) translateZ(75px)}
+.slab b:nth-child(4){width:120px;left:15px;transform:rotateY(-90deg) translateZ(75px)}
+.slab b:nth-child(5){height:120px;top:-49px;transform:rotateX(90deg) translateZ(11px);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(79,182,255,.25),rgba(255,207,122,.35))}
+.slab b:nth-child(6){height:120px;top:-49px;transform:rotateX(-90deg) translateZ(11px)}
+.sa{left:2%;top:6%;width:150px;transform:scale(1.1);--r:0}
+.sb{right:2%;top:2%;transform:scale(.8);animation-duration:24s;animation-direction:reverse}
+.sc{right:6%;bottom:12%;transform:scale(1.2);animation-duration:30s}
+@keyframes spin{from{transform:rotateX(55deg) rotateZ(0) rotateY(20deg)}to{transform:rotateX(55deg) rotateZ(360deg) rotateY(20deg)}}
+.star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px rgba(255,207,122,.9),0 0 80px 30px rgba(255,207,122,.35);animation:tw 4s ease-in-out infinite}
+.star::before,.star::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#ffe9b5,transparent);width:150px;height:1px;transform:translate(-50%,-50%)}
+.star::after{transform:translate(-50%,-50%) rotate(90deg);width:90px}
+.star{z-index:6;pointer-events:none}.s1{left:70%;top:30%}.s2{left:18%;top:70%;transform:scale(.6);animation-delay:-2s}
+@keyframes tw{50%{opacity:.55;filter:brightness(1.4)}}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-40px;height:150px;background:repeating-radial-gradient(ellipse at 50% 0,rgba(127,208,255,.0) 0 14px,rgba(127,208,255,.16) 16px 18px),radial-gradient(ellipse at 50% 0,rgba(255,207,122,.25),transparent 60%);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);transform:perspective(500px) rotateX(55deg);pointer-events:none}
+.htxt{text-align:center;max-width:640px;margin:34px auto 0;position:relative}
+.htxt .lead{margin:0 auto 22px}
+@media(max-width:820px){.hero{min-height:680px}.scene{height:380px}.p1{width:64%;left:9%}.p3{left:44%;width:50%}.p2{left:30%;width:44%}.ui{gap:6px;padding:8px}.tile b{font-size:1.2rem}.slab{display:none}.sa,.sb,.sc{display:none}.dock{width:46%;left:20%}}
+</style></head><body>
+<div class="bg"></div><canvas id="fx"></canvas><i class="flare"></i>
+<nav class="glass"><b>Lucas C</b><a href="#muestras">Muestras</a><a href="#catalogo">Catálogo</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+
+<section class="hero rv">
+  <div class="scene" id="scene">
+    <div class="star s1"></div><div class="star s2"></div>
+    <div class="slab sa"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="slab sb"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="slab sc"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="deck" id="deck">
+      <div class="pane p3"><div class="pbar"><i></i><i></i><i></i><span>catálogo</span></div>
+        <div class="side"><u></u><u></u><u></u><u></u><u></u></div>
+        <div class="wave"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 L25 38 L50 44 L80 20 L110 30 L140 10 L170 24 L200 6" fill="none" stroke="#9a7bff" stroke-width="2"/></svg></div>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="pane p2"><div class="search"></div></div>
+      <div class="pane p1"><div class="pbar"><i></i><i></i><i></i><span>@lucasc.web</span></div>
+        <div class="ui">
+          <div class="tile teal"><small>tipos de negocio</small><b>13</b><em>ejemplo</em><div class="track"><s></s></div></div>
+          <div class="tile ghost"><small>diseños</small><b>39</b><div class="mini"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="tile violet"><small>muestras</small><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 60 L30 40 L60 48 L95 18 L130 34 L165 8 L200 22" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M0 60 L30 40 L60 48 L95 18 L130 34 L165 8 L200 22 L200 70 L0 70Z" fill="rgba(255,255,255,.14)"/></svg><button type="button" class="pb">Ver</button></div>
+          <div class="tile code"><code>&lt;button&gt;WhatsApp&lt;/button&gt;</code></div>
+        </div></div>
+      <div class="dock"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="floor"></div>
+  </div>
+  <div class="htxt">
+    <span class="pill">&lt;/&gt; @lucasc.web</span>
+    <h1>Creación de <span>páginas web</span></h1>
+    <p class="lead">Catálogo y muestras de ejemplo para negocios y emprendedores. Hechas para el celular, con botón de WhatsApp.</p>
+    <a class="btn" href="#catalogo">Ver el catálogo</a><a class="btn alt" href="https://www.instagram.com/lucasc.web/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</section>
+
+<section id="muestras" class="rv">
+  <h2>Muestras completas</h2><p class="sub">Toca una para verla grande. Todas son ejemplos, no clientes reales.</p>
+  <div class="grid" id="mg"></div>
+</section>
+
+<section id="catalogo" class="rv">
+  <h2>Catálogo de plantillas</h2><p class="sub">Elige un tipo de negocio y cambia entre sus 3 diseños. Ejemplos de diseño, no clientes.</p>
+  <div class="chips" id="types"></div>
+  <div class="glass viewer">
+    <div class="shot" id="shot"><img id="vimg" alt=""></div>
+    <div><h3 id="vt"></h3><div class="dtabs" id="dt"></div><p class="meta" id="vm"></p>
+    <p class="meta" style="margin-top:12px">¿Te gustó uno? Te lo adapto a tu negocio. Escríbeme <b>WEB</b> por DM en Instagram.</p></div>
+  </div>
+</section>
+
+<section id="proyectos" class="rv">
+  <h2>Proyectos reales</h2><p class="sub">Aquí irán los pedidos terminados. Por ahora hay espacios libres.</p>
+  <div class="slots"><div class="slot"><i>+</i>Tu negocio aquí</div><div class="slot"><i>+</i>Próximo proyecto</div><div class="slot"><i>+</i>Próximo proyecto</div></div>
+  <h2 style="margin-top:44px">Modelos en preparación</h2><p class="sub">Nuevos diseños que se irán sumando.</p>
+  <div class="glass empty">Por ahora no hay modelos nuevos. Cuando haya, aparecen aquí 🌸</div>
+</section>
+
+<section id="contacto" class="rv">
+  <div class="glass cta">
+    <h2>¿Quieres la página de tu negocio?</h2>
+    <p class="sub">Escríbeme <b>WEB</b> por DM en Instagram.</p>
+    <a class="btn" href="https://www.instagram.com/lucasc.web/" target="_blank" rel="noopener">@lucasc.web</a>
+    <a class="btn alt" href="https://www.instagram.com/lucasc.web/reel/DgiT4lNNPjT/" target="_blank" rel="noopener">Ver el reel</a>
+  </div>
+</section>
+<footer>Lucas C | Páginas Web · @lucasc.web · Todo el contenido es de ejemplo</footer>
+<div id="lb"><img alt=""></div>
+
+<script src="im1.js"></script>
+<script src="im2.js"></script>
+<script src="im3.js"></script>
+<script src="im4.js"></script>
+<script src="im5.js"></script>
+<script>
+document.querySelectorAll('img[data-im]').forEach(i=>i.src=IM[i.dataset.im]);
+const types=[["Restaurante y comida"],["Barbería"],["Estética, spa y uñas"],["Gimnasio y entrenador"],["Veterinaria y mascotas"],["Taller mecánico"],["Abogado, contador y consultores"],["Inmobiliaria y alquileres"],["Pastelería y floristería"],["Construcción y remodelación"],["Odontología"],["Ropa y calzado"],["Peluquería"]];
+const designs=[
+["Bento moderno · Arcilla + Mantequilla","Editorial · Marrón colegial + Naranja energía","Inmersivo con brillo · Verde ftalo + Mantequilla"],
+["Bento moderno · Negro entintado + Azul luminoso","Editorial · Cloud Dancer + Marrón colegial","Inmersivo con brillo · Ciruela + Ámbar"],
+["Bento moderno · Cloud Dancer + Rosa pop","Editorial · Ciruela + Rosa neón","Inmersivo con brillo · Aqua Splash + Durazno"],
+["Bento moderno · Cloud Dancer + Naranja energía","Editorial · Azul luminoso + Ámbar","Inmersivo con brillo · Negro + Violeta eléctrico + Lima"],
+["Bento moderno · Verde pradera + Mantequilla","Editorial · Aqua Splash + Teal profundo","Inmersivo con brillo · Arcilla + Salvia"],
+["Bento moderno · Negro entintado + Naranja energía","Editorial · Cloud Dancer + Azul luminoso","Inmersivo con brillo · Teal transformador + Ámbar"],
+["Bento moderno · Cloud Dancer + Teal transformador","Editorial · Ciruela + Dorado crema","Inmersivo con brillo · Marfil + Azul luminoso + Marrón"],
+["Bento moderno · Aero (aqua a azul)","Editorial · Verde ftalo + Arena","Inmersivo con brillo · Cobalto + Naranja energía"],
+["Bento moderno · Rosa pop + Mantequilla","Editorial · Cacao + Arcilla + Arena","Inmersivo con brillo · Aqua Splash + Coral retro"],
+["Bento moderno · Cloud Dancer + Ámbar + Negro","Editorial · Cacao + Arcilla","Inmersivo con brillo · Verde ftalo + Mostaza"],
+["Bento moderno · Aqua Splash (Pantone 2027)","Editorial · Azul luminoso + Blanco","Inmersivo con brillo · Teal + Salvia"],
+["Bento moderno · Cloud Dancer + Marrón colegial","Editorial · Negro + Magenta eléctrico","Inmersivo con brillo · Arcilla + Verde bosque + Crema"],
+["Bento moderno · Arena + Cacao","Editorial · Ciruela + Rosa arcilla","Inmersivo con brillo · Pradera + Mantequilla"]];
+const samples=[["muestra-odontologia","Odontología","Ejemplo de página para consultorio"],["muestra-peluqueria","Peluquería","Ejemplo de página para peluquería"],["muestra-peluqueria-v3","Peluquería, versión 2","Otro estilo, también de ejemplo"],["muestra-ropa-calzado","Ropa y calzado","Ejemplo de página para tienda"]];
+const $=s=>document.querySelector(s);
+const lb=$('#lb');function zoom(src){lb.querySelector('img').src=src;lb.classList.add('on')}lb.onclick=()=>lb.classList.remove('on');
+$('#mg').innerHTML=samples.map(s=>`<div class="glass card" data-src="${IM[s[0]]}"><span class="tag">ejemplo</span><img loading="lazy" src="${IM[s[0]]}" alt="Muestra de ${s[1]}"><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>zoom(c.dataset.src);
+ c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`};c.onmouseleave=()=>c.style.transform=''});
+let T=0,D=0;
+function pad(n){return String(n).padStart(2,'0')}
+function draw(){
+ $('#types').innerHTML=types.map((t,i)=>`<button class="chip ${i==T?'on':''}" data-i="${i}">${t[0]}</button>`).join('');
+ $('#dt').innerHTML=[0,1,2].map(d=>`<button class="chip ${d==D?'on':''}" data-d="${d}">Diseño ${d+1}</button>`).join('');
+ const img=$('#vimg');const src=IM['c-'+pad(2+T*3+D)];img.style.opacity=0;img.onload=()=>img.style.opacity=1;img.src=src;img.alt=`${types[T][0]}, diseño ${D+1} (ejemplo)`;
+ $('#vt').textContent=types[T][0];$('#vm').textContent=`Diseño ${D+1} de 3: ${designs[T][D]} (ejemplo)`;
+ $('#shot').onclick=()=>zoom(src);
+ document.querySelectorAll('#types .chip').forEach(b=>b.onclick=()=>{T=+b.dataset.i;D=0;draw()});
+ document.querySelectorAll('#dt .chip').forEach(b=>b.onclick=()=>{D=+b.dataset.d;draw()});
+}
+draw();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')),1500);setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')),1500);
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let k=0;const t=setInterval(()=>{k++;el.textContent=k;if(k>=n)clearInterval(t)},1200/n)});
+
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:Math.min(90,innerWidth/10)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5+.3,v:Math.random()*.25+.05,t:Math.random()*6,c:['255,207,122','127,208,255','190,160,255'][Math.floor(Math.random()*3)]}))}
+rs();addEventListener('resize',rs);
+(function f(){cx.clearRect(0,0,cv.width,cv.height);for(const p of P){p.t+=.02;p.y-=p.v;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}cx.fillStyle=`rgba(${p.c},${.25+.5*Math.abs(Math.sin(p.t))})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(f)})();
+const dk=document.getElementById('deck');let mx=0,my=0;function tilt(){dk.style.transform=`rotateY(${-16+mx*18}deg) rotateX(${6-my*10}deg)`}tilt();
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;tilt()});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-45)/90));tilt()});
+addEventListener('scroll',()=>{const y=scrollY;document.querySelector('.flare').style.transform=`translateY(${y*.25}px)`},{passive:true});
+</script>
+</body>
+</html>
+</body></html>
