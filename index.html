@@ -108,9 +108,43 @@ footer{text-align:center;color:var(--soft);padding:36px 18px 60px;font-size:.9re
 .htxt{text-align:center;max-width:640px;margin:34px auto 0;position:relative}
 .htxt .lead{margin:0 auto 22px}
 @media(max-width:820px){.hero{min-height:680px}.scene{height:380px}.p1{width:64%;left:9%}.p3{left:44%;width:50%}.p2{left:30%;width:44%}.ui{gap:6px;padding:8px}.tile b{font-size:1.2rem}.slab{display:none}.sa,.sb,.sc{display:none}.dock{width:46%;left:20%}}
+/* Tema claro (predeterminado) */
+:root{--ink:#2e2617;--soft:#6b6049;--gold:#9c6f08;--blue:#1a6fae;--violet:#6a48c9;--glass:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.38));--edge:rgba(150,118,58,.4)}
+body{background:#f6efe1}
+.bg{background:linear-gradient(180deg,#fbf5e8 0,#f4ebda 55%,#eee2cb 100%),radial-gradient(900px 600px at 80% 10%,rgba(255,196,100,.28),transparent 60%),radial-gradient(800px 700px at 10% 90%,rgba(154,123,255,.15),transparent 60%),radial-gradient(500px 300px at 50% 40%,rgba(255,207,122,.3),transparent 70%),#f6efe1}
+.glass{box-shadow:0 30px 70px -30px rgba(96,74,32,.4),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -20px 40px -30px rgba(255,196,100,.5)}
+.pill,.btn.alt{background:rgba(255,255,255,.55)}
+.chip{background:rgba(255,255,255,.5)}
+.chip:hover{background:rgba(255,255,255,.8)}
+nav a:hover{background:rgba(255,255,255,.55)}
+.slot{background:rgba(255,255,255,.45)}
+.pbar{color:#5a5240}
+.star{background:#e0a92c;box-shadow:0 0 16px 7px rgba(224,169,44,.75),0 0 70px 26px rgba(224,169,44,.35)}
+.star::before,.star::after{background:linear-gradient(90deg,transparent,#c1901f,transparent)}
+#lb{background:rgba(250,244,230,.88)}
+.card:hover{box-shadow:0 0 50px -10px rgba(26,111,174,.4),0 30px 80px -30px rgba(96,74,32,.5)}
+#themeBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.45rem;cursor:pointer;background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--edge);box-shadow:0 14px 40px -12px rgba(96,74,32,.45);transition:transform .2s;color:var(--gold);font-family:inherit}
+#themeBtn:hover{transform:scale(1.08)}
+/* Tema oscuro (con el boton) */
+[data-theme=dark]{--ink:#eaf2ff;--soft:#9fb2cc;--gold:#ffcf7a;--blue:#4fb6ff;--violet:#9a7bff;--glass:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));--edge:rgba(190,225,255,.35)}
+[data-theme=dark] body{background:#05070d}
+[data-theme=dark] .bg{background:linear-gradient(180deg,#1b2230 0,#0b0f18 55%,#030409 100%),radial-gradient(900px 600px at 80% 10%,rgba(79,182,255,.22),transparent 60%),radial-gradient(800px 700px at 10% 90%,rgba(154,123,255,.2),transparent 60%),radial-gradient(500px 300px at 50% 40%,rgba(255,207,122,.08),transparent 70%),#05070d}
+[data-theme=dark] .glass{box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -20px 40px -30px rgba(79,182,255,.35)}
+[data-theme=dark] .pill,[data-theme=dark] .btn.alt{background:rgba(255,255,255,.08)}
+[data-theme=dark] .chip{background:rgba(255,255,255,.06)}
+[data-theme=dark] .chip:hover{background:rgba(255,255,255,.14)}
+[data-theme=dark] nav a:hover{background:rgba(255,255,255,.14)}
+[data-theme=dark] .slot{background:rgba(255,255,255,.03)}
+[data-theme=dark] .pbar{color:#bcd}
+[data-theme=dark] .star{background:#fff;box-shadow:0 0 18px 8px rgba(255,207,122,.9),0 0 80px 30px rgba(255,207,122,.35)}
+[data-theme=dark] .star::before,[data-theme=dark] .star::after{background:linear-gradient(90deg,transparent,#ffe9b5,transparent)}
+[data-theme=dark] #lb{background:rgba(5,7,13,.85)}
+[data-theme=dark] .card:hover{box-shadow:0 0 50px -10px rgba(79,182,255,.45),0 30px 80px -30px #000}
+[data-theme=dark] #themeBtn{box-shadow:0 14px 40px -12px rgba(0,0,0,.5)}
 </style></head><body>
 <div class="bg"></div><canvas id="fx"></canvas><i class="flare"></i>
 <nav class="glass"><b>Lucas C</b><a href="#muestras">Muestras</a><a href="#catalogo">Catálogo</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+<button id="themeBtn" type="button" aria-label="Cambiar a tema oscuro" title="Cambiar tema">🌙</button>
 
 <section class="hero rv">
   <div class="scene" id="scene">
@@ -160,7 +194,10 @@ footer{text-align:center;color:var(--soft);padding:36px 18px 60px;font-size:.9re
 
 <section id="proyectos" class="rv">
   <h2>Proyectos reales</h2><p class="sub">Aquí irán los pedidos terminados. Por ahora hay espacios libres.</p>
-  <div class="slots"><div class="slot"><i>+</i>Tu negocio aquí</div><div class="slot"><i>+</i>Próximo proyecto</div><div class="slot"><i>+</i>Próximo proyecto</div></div>
+  <div class="grid" style="margin-bottom:26px">
+  <div class="glass card" id="pcard"><span class="tag">proyecto de universidad</span><img data-im="proyecto-pst" loading="lazy" alt="Captura de la pagina Recuperando 3 computadoras"><h3>Recuperando 3 computadoras</h3><p>Proyecto Socio-Tecnol&oacute;gico I, UPTBAL Inform&aacute;tica. Mantenimiento correctivo a tres computadoras en Mor&oacute;n, estado Miranda.</p><p style="margin:0 6px 10px"><a class="btn" href="https://lucas31-commits.github.io/Proyecto/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Ver la p&aacute;gina</a></p></div>
+</div>
+<div class="slots"><div class="slot"><i>+</i>Tu negocio aquí</div><div class="slot"><i>+</i>Próximo proyecto</div><div class="slot"><i>+</i>Próximo proyecto</div></div>
   <h2 style="margin-top:44px">Modelos en preparación</h2><p class="sub">Nuevos diseños que se irán sumando.</p>
   <div class="glass empty">Por ahora no hay modelos nuevos. Cuando haya, aparecen aquí 🌸</div>
 </section>
@@ -181,6 +218,7 @@ footer{text-align:center;color:var(--soft);padding:36px 18px 60px;font-size:.9re
 <script src="im3.js"></script>
 <script src="im4.js"></script>
 <script src="im5.js"></script>
+<script src="im6.js"></script>
 <script>
 document.querySelectorAll('img[data-im]').forEach(i=>i.src=IM[i.dataset.im]);
 const types=[["Restaurante y comida"],["Barbería"],["Estética, spa y uñas"],["Gimnasio y entrenador"],["Veterinaria y mascotas"],["Taller mecánico"],["Abogado, contador y consultores"],["Inmobiliaria y alquileres"],["Pastelería y floristería"],["Construcción y remodelación"],["Odontología"],["Ropa y calzado"],["Peluquería"]];
@@ -228,7 +266,9 @@ const dk=document.getElementById('deck');let mx=0,my=0;function tilt(){dk.style.
 addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;tilt()});
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-45)/90));tilt()});
 addEventListener('scroll',()=>{const y=scrollY;document.querySelector('.flare').style.transform=`translateY(${y*.25}px)`},{passive:true});
+const pc=document.getElementById('pcard');pc.dataset.src=IM['proyecto-pst'];
+const tb=document.getElementById('themeBtn');
+tb.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';if(d){document.documentElement.removeAttribute('data-theme')}else{document.documentElement.dataset.theme='dark'}tb.textContent=d?'\u{1F319}':'\u2600\uFE0F';tb.setAttribute('aria-label',d?'Cambiar a tema oscuro':'Cambiar a tema claro')};
 </script>
 </body>
 </html>
-</body></html>
