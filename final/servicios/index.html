@@ -204,6 +204,7 @@ footer b{color:var(--soft)}
 .soc:hover{color:var(--gold);border-color:var(--gold)}
 /* formulario de registro */
 .rgf{display:grid;gap:12px;margin-top:14px}
+.hp{position:absolute!important;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .rgf[hidden]{display:none}
 .rgf input,.rgf select{padding:13px 15px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:.95rem;width:100%;box-sizing:border-box}
 .rgf input:focus,.rgf select:focus{outline:none;border-color:var(--gold)}
@@ -363,7 +364,7 @@ html.lenis,html.lenis body{height:auto}
   </div></div></div></section>
 <footer><b>Lucas C</b> | Páginas Web · Todo el contenido es de ejemplo<div class="socials" id="socials"></div></footer>
 <div id="lb"><img alt=""></div>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../lenis.min.js"></script>
 
 <script>
 document.querySelectorAll('img[data-im]').forEach(i=>{if(window.IM&&IM[i.dataset.im])i.src=IM[i.dataset.im]});
