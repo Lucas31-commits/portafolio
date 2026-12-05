@@ -198,6 +198,23 @@ footer b{color:var(--soft)}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.bcard.wide{grid-column:span 1}.stats{gap:22px}.stage{height:360px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
+/* redes sociales (footer) */
+.socials{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.soc{border:1px solid var(--edge);padding:6px 14px;border-radius:99px;color:var(--soft);text-decoration:none;font-size:.8rem;font-weight:600;text-transform:capitalize;transition:.25s var(--ease)}
+.soc:hover{color:var(--gold);border-color:var(--gold)}
+/* formulario de registro */
+.rgf{display:grid;gap:12px;margin-top:14px}
+.rgf[hidden]{display:none}
+.rgf input,.rgf select{padding:13px 15px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:.95rem;width:100%;box-sizing:border-box}
+.rgf input:focus,.rgf select:focus{outline:none;border-color:var(--gold)}
+.rgf .consent{display:flex;gap:9px;align-items:flex-start;font-size:.8rem;color:var(--soft);line-height:1.45}
+.rgf .consent input{width:auto;margin-top:3px}
+.regmsg{font-size:.86rem;min-height:1.2em;margin:6px 0 0}
+/* boton flotante de WhatsApp (activar pegando el numero en WA_NUM) */
+.wafab{position:fixed;left:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.55);transition:.25s var(--ease)}
+.wafab:hover{transform:scale(1.08)}
+.wafab svg{width:28px;height:28px;fill:#fff}
+
 /* === MEZCLA AURORA + EDITORIAL + REGLAS PST-I === */
 h1,h2,h3,.disp,nav .brand{font-family:"Fraunces",Georgia,serif;font-weight:600}
 h1{font-weight:560;letter-spacing:-.02em}
@@ -243,7 +260,7 @@ html.lenis,html.lenis body{height:auto}
 [data-theme=light] .marq span{font-family:"Fraunces",serif;font-style:italic;color:var(--soft)}
 [data-theme=light] #fx{opacity:.4}
 [data-theme=light] .fcard .dot{background:var(--mint);box-shadow:0 0 10px var(--mint)}
-@media(prefers-reduced-motion:reduce){body{animation:none}.cur,.curR{display:none!important}}
+@media(prefers-reduced-motion:reduce){body{animation:none}.rv{opacity:1!important;transform:none!important}.cur,.curR{display:none!important}}
 /* === SIMULADOR DE FUNCIONES (catálogo) === */
 #fm{position:fixed;inset:0;z-index:70;background:rgba(4,5,10,.7);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
 #fm.on{display:flex}
@@ -336,7 +353,33 @@ html.lenis,html.lenis body{height:auto}
     <a class="glass shine gcard rv" href="../demos/" style="text-decoration:none;color:inherit"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div><h3>Prueba los demos</h3><p>Dos páginas navegables de ejemplo.</p></div><span class="arrow">→</span></a>
   </div>
 </div></section>
-<footer><b>Lucas C</b> | Páginas Web · @lucasc.web · Todo el contenido es de ejemplo</footer>
+<section style="padding-top:26px"><div class="wrap" style="max-width:580px">
+  <div class="glass shine rv" style="padding:30px">
+    <span class="kicker">Registro</span>
+    <h2 style="margin:.2em 0">Quiero mi página web</h2>
+    <p style="color:var(--soft);margin:0">Déjame tus datos para cotizar y recibir guías y novedades. Solo te escribo por correo, y puedes darte de baja cuando quieras.</p>
+    <form class="rgf" id="regf" novalidate>
+      <input name="nombre" type="text" placeholder="Tu nombre" maxlength="80" required>
+      <input name="correo" type="email" placeholder="Tu correo (Gmail, Hotmail, el que uses)" maxlength="120" required>
+      <select name="interes"><option value="cotizacion">Quiero una cotización</option><option value="guias">Guías y novedades</option><option value="otro">Otra cosa</option></select>
+      <label class="consent"><input name="consent" type="checkbox" required><span>Acepto que me contacten por correo sobre mi registro. Puedo darme de baja en cualquier momento desde esta misma página.</span></label>
+      <button class="btn" type="submit" style="justify-content:center">Registrarme</button>
+      <p class="regmsg" id="regmsg" role="status"></p>
+    </form>
+    <div id="regok" hidden style="margin-top:12px">
+      <p style="margin:0 0 10px">¿Hablamos ya? También puedes escribirme directo:</p>
+      <span id="regwa"></span>
+      <p style="margin:10px 0 0"><a class="btn alt" href="https://www.instagram.com/lucasc.web/" target="_blank" rel="noopener" style="margin-left:0">Instagram @lucasc.web</a></p>
+    </div>
+    <p style="margin:14px 0 0;font-size:.82rem"><a href="#" id="bajalink" style="color:var(--soft)">¿Ya estás registrado y quieres darte de baja?</a></p>
+    <form class="rgf" id="bajaf" hidden>
+      <input name="correo" type="email" placeholder="El correo con el que te registraste" maxlength="120" required>
+      <button class="btn alt" type="submit" style="justify-content:center;margin-left:0">Darme de baja</button>
+      <p class="regmsg" id="bajamsg" role="status"></p>
+    </form>
+  </div>
+</div></section>
+<footer><b>Lucas C</b> | Páginas Web · Todo el contenido es de ejemplo<div class="socials" id="socials"></div></footer>
 <div id="lb"><img alt=""></div>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 
@@ -380,6 +423,39 @@ document.querySelectorAll('a,button,.card,.chip').forEach(el=>{el.addEventListen
 /* transición entre páginas (fade suave) */
 if(!RM){document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!h||h.startsWith('http')||h.startsWith('#')||a.target==='_blank')return;a.addEventListener('click',e=>{e.preventDefault();document.body.style.transition='opacity .18s var(--ease)';document.body.style.opacity=0;setTimeout(()=>location.href=h,170)})});
 addEventListener('pageshow',e=>{if(e.persisted)document.body.style.opacity=1})}
+
+/* analitica privada (sin cookies): visita + profundidad de scroll */
+try{
+const AB='https://portafolio-stats.arteagaluck29.workers.dev/b';
+let sid='';try{sid=sessionStorage.getItem('lc-sid')||'';if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('lc-sid',sid)}}catch(e){}
+const rh=(document.referrer?new URL(document.referrer).host:'');
+const ping=d=>{try{navigator.sendBeacon(AB+'?p='+encodeURIComponent(location.pathname)+'&d='+d+'&r='+encodeURIComponent(rh)+'&s='+sid,new Blob([]))}catch(e){}};
+ping(0);
+const marks=[25,50,75,100];let mi=0;
+addEventListener('scroll',()=>{const h=document.documentElement;const p=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);while(mi<marks.length&&p>=marks[mi]){ping(marks[mi]);mi++}},{passive:true});
+}catch(e){}
+/* redes sociales: para activar una red, pega su URL en SOCIALS */
+/* activas: instagram. MARCADORES: tiktok y facebook (esperando usuario exacto verificado), discord (hueco desactivado por ahora). X/Apple solo si Lucas los pide. */
+const SOCIALS={instagram:'https://www.instagram.com/lucasc.web/',tiktok:'',facebook:'',discord:''};
+const soc=document.getElementById('socials');
+if(soc){for(const k in SOCIALS){if(SOCIALS[k]){const a=document.createElement('a');a.href=SOCIALS[k];a.target='_blank';a.rel='noopener';a.className='soc';a.textContent=k;a.setAttribute('aria-label',k);soc.appendChild(a)}}}
+/* boton flotante de WhatsApp. MARCADOR: pegar el numero en formato internacional sin "+" (ej. 58412...) cuando main lo confirme. Vacio = no se muestra. */
+const WA_NUM='584242152347';
+const WA_TXT='Hola, vi tu portafolio y quiero cotizar una página web';
+if(WA_NUM){const wa=document.createElement('a');wa.className='wafab';wa.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(WA_TXT);wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','Contáctanos por WhatsApp');
+wa.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.6a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.1-.4-.2z"/></svg>';
+document.body.appendChild(wa)}
+
+const AW='https://portafolio-stats.arteagaluck29.workers.dev';
+const rf=document.getElementById('regf'),rm=document.getElementById('regmsg'),rok=document.getElementById('regok'),rwa=document.getElementById('regwa');
+rf.addEventListener('submit',async e=>{e.preventDefault();rm.textContent='Enviando...';
+const body={nombre:rf.nombre.value.trim(),correo:rf.correo.value.trim(),interes:rf.interes.value,consent:rf.consent.checked};
+try{const r=await fetch(AW+'/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+if(j.ok){rm.textContent='Listo, quedaste registrado. Te escribo pronto.';rf.reset();rok.hidden=false;if(WA_NUM){rwa.innerHTML='<a class="btn" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(WA_TXT)+'" target="_blank" rel="noopener" style="justify-content:center">Escríbeme por WhatsApp</a>'}}else{rm.textContent='Revisa tus datos: falta el consentimiento o el correo no es válido.'}}catch(err){rm.textContent='No se pudo enviar. Intenta de nuevo en un momento.'}});
+const bl=document.getElementById('bajalink'),bf=document.getElementById('bajaf'),bm=document.getElementById('bajamsg');
+bl.addEventListener('click',e=>{e.preventDefault();bf.hidden=!bf.hidden});
+bf.addEventListener('submit',async e=>{e.preventDefault();bm.textContent='Enviando...';
+try{await fetch(AW+'/baja',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo:bf.correo.value.trim()})});bm.textContent='Listo, quedaste dado de baja.';bf.reset()}catch(err){bm.textContent='No se pudo. Intenta de nuevo.'}});
 </script>
 </body>
 </html>
